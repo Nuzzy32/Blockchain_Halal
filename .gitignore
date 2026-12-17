@@ -10,3 +10,9 @@ types/
 
 # Rahasia — jangan pernah di-commit (SECURITY A11)
 .env
+
+# File khusus asisten AI, simpan lokal saja
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
