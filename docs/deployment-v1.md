@@ -93,7 +93,7 @@ Frontend dikembangkan melawan node Hardhat di laptop. Datanya simulasi dan hilan
 | Tx hash deploy | `0xb8d71c9fae2cbe2e4e54d90f184e7c3fb5976a23b92527c52646758b6c3e7b2e` |
 | Blok deploy | `55654750` |
 | Tanggal deploy | 17 Desember 2026 (gas price 80 gwei) |
-| Terverifikasi (Sourcify) | belum |
+| Terverifikasi (Sourcify) | ya, *exact match*, 17 Desember 2026: https://sourcify.dev/server/repo-ui/80002/0xCD153052Ca624D2E52349D8A79Dc31AE940bEb07 |
 
 ## Peran
 

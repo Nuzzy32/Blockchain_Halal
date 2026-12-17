@@ -1,6 +1,6 @@
 # Roadmap
 
-Status saat ini (2026-11-22): **Fase 3 menunggu deploy ke Amoy (POL testnet belum cukup); Fase 4 dan 5 selesai di jaringan lokal, termasuk foto, ciri fisik, dan eartag sapi**
+Status saat ini (2026-12-17): **Contract v1 sudah di-deploy ke Polygon Amoy dan terverifikasi di Sourcify; situs v1 online di GitHub Pages. Berikutnya: isi data demo di Amoy dan uji di ponsel**
 
 Estimasi total 5 sampai 6 minggu dengan ritme santai. Sesuaikan dengan tenggat tugas. Kalau waktu mepet, urutan fase tetap sama, hanya durasinya yang dipadatkan.
 
@@ -56,7 +56,7 @@ Estimasi total 5 sampai 6 minggu dengan ritme santai. Sesuaikan dengan tenggat t
 
 ## Fase 3 — Implementasi Smart Contract
 **Durasi:** 5 sampai 6 hari
-**Status:** Berjalan
+**Status:** Selesai (deploy 17 Desember 2026, lihat docs/deployment-v1.md)
 
 - [x] Implementasi `registerCattle` beserta validasinya
 - [x] Implementasi `recordSlaughter` beserta data halal
@@ -68,9 +68,9 @@ Estimasi total 5 sampai 6 minggu dengan ritme santai. Sesuaikan dengan tenggat t
 - [x] Ciri fisik sapi (ras, jenis kelamin, warna) dan foto di event `CattlePhoto`
 - [x] Eartag unik per sapi, wajib dicocokkan RPH saat sembelih
 - [x] Masukan dosen: foto ante-mortem oleh RPH (event `AnteMortemPhoto`) dan nama juru sembelih dari daftar di luar blockchain (69 test lulus)
-- [ ] Kumpulkan POL Amoy, minimal sekitar 0,25 POL untuk satu alur demo (lihat docs/demo-presentasi.md) (lihat catatan di bawah)
-- [ ] Deploy ke Polygon Amoy
-- [ ] Verifikasi contract di block explorer
+- [x] Kumpulkan POL Amoy (1 POL dari faucet resmi Polygon), minimal sekitar 0,25 POL untuk satu alur demo (lihat docs/demo-presentasi.md) (lihat catatan di bawah)
+- [x] Deploy ke Polygon Amoy (`0xCD153052Ca624D2E52349D8A79Dc31AE940bEb07`)
+- [x] Verifikasi contract (Sourcify, exact match)
 
 **Checkpoint:** Seluruh test lulus, contract terverifikasi dan bisa dibaca publik di explorer
 
