@@ -161,7 +161,7 @@ Foto kedua, foto ante-mortem, diambil RPH saat mencatat sembelih dan dipancarkan
 `AnteMortemPhoto` dengan cara yang sama (blok di `anteMortemPhotoBlock`, mengisi sisa slot 3, jadi tidak
 menambah slot). Terukur 1,04 juta gas untuk `recordSlaughter` dengan foto 25,8 KB.
 
-Frontend mengecilkan foto ke WebP/JPEG ≤ 30 KB lewat `<canvas>` (sekaligus membuang EXIF, termasuk
+Frontend mengecilkan foto ke WebP/JPEG sekitar 10 KB (`TARGET_PHOTO_BYTES`; batas kontrak tetap 30 KB) lewat `<canvas>`. Terukur 425 ribu gas untuk `registerCattle` dengan foto 10 KB, dibanding 1,05 juta gas untuk 25,8 KB (sekaligus membuang EXIF, termasuk
 lokasi GPS) di `frontend/src/photo.js`. Foto hanya ditampilkan kalau byte awalnya WebP, JPEG, atau PNG.
 
 ### Eartag

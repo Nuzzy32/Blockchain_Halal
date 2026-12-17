@@ -108,7 +108,7 @@ export default function FarmerSection() {
             <PhotoField
               id="farmer-photo"
               label="Foto sapi"
-              hint="Seluruh badan sapi dari samping, cahaya terang. Dikecilkan otomatis (maks. 30 KB) dan lokasi GPS di foto dibuang."
+              hint="Seluruh badan sapi dari samping, cahaya terang. Dikecilkan otomatis (sekitar 10 KB, supaya biaya transaksi rendah) dan lokasi GPS di foto dibuang."
               error={err('photo')}
               picker={picker}
               url={photoUrl}

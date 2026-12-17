@@ -68,7 +68,7 @@ Estimasi total 5 sampai 6 minggu dengan ritme santai. Sesuaikan dengan tenggat t
 - [x] Ciri fisik sapi (ras, jenis kelamin, warna) dan foto di event `CattlePhoto`
 - [x] Eartag unik per sapi, wajib dicocokkan RPH saat sembelih
 - [x] Masukan dosen: foto ante-mortem oleh RPH (event `AnteMortemPhoto`) dan nama juru sembelih dari daftar di luar blockchain (69 test lulus)
-- [ ] Kumpulkan POL Amoy, minimal sekitar 0,35 POL untuk satu alur demo (lihat docs/demo-presentasi.md) (lihat catatan di bawah)
+- [ ] Kumpulkan POL Amoy, minimal sekitar 0,25 POL untuk satu alur demo (lihat docs/demo-presentasi.md) (lihat catatan di bawah)
 - [ ] Deploy ke Polygon Amoy
 - [ ] Verifikasi contract di block explorer
 
@@ -76,7 +76,7 @@ Estimasi total 5 sampai 6 minggu dengan ritme santai. Sesuaikan dengan tenggat t
 
 **Ini fase terpenting.** Kalau contract sudah benar dan teruji, sisanya jauh lebih mudah.
 
-**Catatan POL (2026-11-22):** deploy butuh 2,4 juta gas, sekitar 0,135 POL pada gas price 56 gwei. Pendaftaran sapi dengan foto sekitar 0,06 POL per sapi (terukur 1,05 juta gas untuk foto 25,8 KB). Saldo empat wallet v0 saat itu totalnya sekitar 0,033 POL. Faucet resmi Polygon sudah tidak aktif, jadi pakai faucet pihak ketiga atau minta transfer dari teman.
+**Catatan POL (2026-11-22):** deploy butuh 2,4 juta gas, sekitar 0,135 POL pada gas price 56 gwei. Pendaftaran sapi dengan foto sekitar 0,06 POL per sapi (terukur 1,05 juta gas untuk foto 25,8 KB). Saldo empat wallet v0 saat itu totalnya sekitar 0,033 POL. Faucet resmi Polygon sudah tidak aktif, jadi pakai faucet pihak ketiga atau minta transfer dari teman. **Update 2026-12-17:** target foto diturunkan ke sekitar 10 KB; terukur 425 ribu gas untuk `registerCattle` dengan foto 10 KB (sekitar 0,026 POL pada 60 gwei), jadi satu alur demo sekitar 0,25 POL.
 
 ---
 

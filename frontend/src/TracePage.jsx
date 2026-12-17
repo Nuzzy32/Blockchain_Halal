@@ -108,7 +108,7 @@ function Trace({ pkg, cattle, txs, photo, antePhoto }) {
           <h2 id="halal-title" className="font-display text-xl font-semibold tracking-tight">Data penyembelihan halal</h2>
         </div>
         <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-          <Fact term="Nomor sertifikat halal" value={bytes32ToText(cattle.halalCertNo)} mono />
+          <Fact term="Nomor sertifikat halal" value={bytes32ToText(cattle.halalCertNo)} mono link={{ href: bpjphCertUrl(bytes32ToText(cattle.halalCertNo)), text: 'Cek di registri BPJPH' }} />
           <SlaughtermanFact id={bytes32ToText(cattle.slaughtermanId)} />
           <Fact term="Metode" value={label(SLAUGHTER_METHOD, cattle.slaughterMethod)} />
         </dl>
@@ -207,11 +207,21 @@ function CattleCard({ cattle, photo }) {
   )
 }
 
-function Fact({ term, value, mono }) {
+/** Halaman pencarian sertifikat halal resmi BPJPH, supaya nomor sertifikat bisa dicocokkan sendiri, bukan sekadar klaim RPH. */
+const bpjphCertUrl = (no) => `https://bpjph.halal.go.id/cari/sertifikat?no_regis=${encodeURIComponent(no)}`
+
+function Fact({ term, value, mono, link }) {
   return (
     <div>
       <dt className="eyebrow">{term}</dt>
       <dd className={`mt-1.5 break-words text-lg font-semibold ${mono ? 'font-mono text-base' : 'font-display'}`}>{value}</dd>
+      {link && (
+        <dd className="mt-1">
+          <a href={link.href} target="_blank" rel="noreferrer" className="text-sm font-medium text-primary underline underline-offset-4">
+            {link.text}
+          </a>
+        </dd>
+      )}
     </div>
   )
 }
