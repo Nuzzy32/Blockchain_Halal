@@ -89,10 +89,10 @@ Frontend dikembangkan melawan node Hardhat di laptop. Datanya simulasi dan hilan
 | chainId | `80002` |
 | RPC | `https://polygon-amoy-bor-rpc.publicnode.com` |
 | Explorer | `https://amoy.polygonscan.com` |
-| Alamat contract | belum di-deploy |
-| Tx hash deploy | belum di-deploy |
-| Blok deploy | belum di-deploy |
-| Tanggal deploy | belum di-deploy |
+| Alamat contract | [`0xCD153052Ca624D2E52349D8A79Dc31AE940bEb07`](https://amoy.polygonscan.com/address/0xCD153052Ca624D2E52349D8A79Dc31AE940bEb07) |
+| Tx hash deploy | `0xb8d71c9fae2cbe2e4e54d90f184e7c3fb5976a23b92527c52646758b6c3e7b2e` |
+| Blok deploy | `55654750` |
+| Tanggal deploy | 17 Desember 2026 (gas price 80 gwei) |
 | Terverifikasi (Sourcify) | belum |
 
 ## Peran
@@ -100,8 +100,8 @@ Frontend dikembangkan melawan node Hardhat di laptop. Datanya simulasi dan hilan
 | Peran | Label MetaMask | Alamat | Tx hash `grantRole` |
 |---|---|---|---|
 | `ADMIN_ROLE` (deployer) | `Owner` | `0x088Da3284A7Ee0735e2b7962ce2e236F148A51db` | otomatis di constructor |
-| `FARMER_ROLE` | `Peternak` | `0x060b8A144800DAB4b638c3e350613BE744aF8A6c` | belum |
-| `ABATTOIR_ROLE` | `RumahPotong` | `0x4cb58bd06DE17e01079441Ebcd98DCE11238b476` | belum |
-| `DISTRIBUTOR_ROLE` | `Distributor` | `0x6a9f05b6D81a5061a85ef2B3998b9dB811717e11` | belum |
+| `FARMER_ROLE` | `Peternak` | `0x060b8A144800DAB4b638c3e350613BE744aF8A6c` | `0xe9641ccf0eebd1483efcb4147cf574af01e395bc094c86f2e2e97e8d91c76e0c` |
+| `ABATTOIR_ROLE` | `RumahPotong` | `0x4cb58bd06DE17e01079441Ebcd98DCE11238b476` | `0xd59a8cc83a5aa796b7a3a425935f71790ce75418052c4d65ecd17d869f8fd880` |
+| `DISTRIBUTOR_ROLE` | `Distributor` | `0x6a9f05b6D81a5061a85ef2B3998b9dB811717e11` | `0xd5429caf69f0d0baa81fc8b9ed51dd0b4ddad57ebbfda2dd8b432bb3062a157b` |
 
 > SECURITY A4 menyarankan minimal dua admin. Setelah deploy, pertimbangkan `grantRole(<wallet kedua>, ADMIN_ROLE)` dari wallet Owner, supaya contract tidak mati kalau private key Owner hilang.

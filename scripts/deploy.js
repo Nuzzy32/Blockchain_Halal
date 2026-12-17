@@ -30,7 +30,19 @@ const ACTORS = LOCAL_NETWORKS.includes(networkName)
 console.log(`Jaringan : ${networkName}`)
 console.log(`Deployer : ${deployer.address}`)
 
-const registry = await ethers.deployContract('CattleRegistry')
+// Di Amoy, kunci di keystore harus milik wallet Owner: deployer menjadi admin kontrak selamanya.
+const OWNER = '0x088Da3284A7Ee0735e2b7962ce2e236F148A51db'
+if (!LOCAL_NETWORKS.includes(networkName) && deployer.address !== OWNER) {
+  throw new Error(`Kunci AMOY_PRIVATE_KEY milik ${deployer.address}, bukan Owner ${OWNER}. Ganti dengan: npx hardhat keystore set AMOY_PRIVATE_KEY --force`)
+}
+
+// Di Amoy biaya ditetapkan sendiri: estimasi otomatis pernah memberi maxFee 37 gwei, padahal
+// Polygon menolak tip di bawah 25 gwei di atas base fee 30 gwei, jadi transaksinya macet selamanya.
+// nonce 'latest' menimpa transaksi lama yang macet (biaya 80 gwei > 110% transaksi lama).
+const overrides = LOCAL_NETWORKS.includes(networkName) ? {} : { gasPrice: ethers.parseUnits('80', 'gwei') }
+const nonce = LOCAL_NETWORKS.includes(networkName) ? undefined : await ethers.provider.getTransactionCount(deployer.address, 'latest')
+
+const registry = await ethers.deployContract('CattleRegistry', [], { ...overrides, nonce })
 const deployReceipt = await registry.deploymentTransaction().wait()
 const address = await registry.getAddress()
 console.log(`Contract : ${address}`)
@@ -39,6 +51,6 @@ console.log(`Blok     : ${deployReceipt.blockNumber}`)
 
 for (const [roleName, account] of ACTORS) {
   const role = await registry[roleName]()
-  const receipt = await (await registry.grantRole(account, role)).wait()
+  const receipt = await (await registry.grantRole(account, role, overrides)).wait()
   console.log(`${roleName.padEnd(16)} → ${account}  tx ${receipt.hash}`)
 }

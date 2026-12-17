@@ -21,9 +21,9 @@ export const NETWORKS = {
     name: 'Polygon Amoy Testnet',
     chainId: 80002n,
     rpc: () => 'https://polygon-amoy-bor-rpc.publicnode.com',
-    // Diisi setelah owner deploy (docs/deployment-v1.md). Kosong = situs menampilkan "belum di-deploy".
-    address: '',
-    deployBlock: 0,
+    // Deploy 17 Desember 2026 (docs/deployment-v1.md).
+    address: '0xCD153052Ca624D2E52349D8A79Dc31AE940bEb07',
+    deployBlock: 55654750,
     explorer: 'https://amoy.polygonscan.com',
     currency: { name: 'POL', symbol: 'POL', decimals: 18 },
   },
